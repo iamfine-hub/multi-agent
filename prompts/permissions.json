@@ -1,0 +1,15 @@
+{
+  "version": "1.0",
+  "roles": {
+    "orchestrator": {
+      "read": ["TASK.md","prompts/*","agents/*","orchestrator/*","shared/*"],
+      "write": ["TASK.md","prompts/*","orchestrator/*","agents/*","shared/*"],
+      "deny": []
+    },
+    "generic_agent": {
+      "read": ["shared/message_board.json","shared/artifacts/*","prompts/agent.skill.md","prompts/permissions.json","agents/{id}/profile.json"],
+      "write": ["agents/{id}/status.json","agents/{id}/result.json","shared/message_board.json","shared/artifacts/*"],
+      "deny": ["TASK.md","prompts/orchestrator.skill.md","orchestrator/*","dashboard/*","agents/{other}/*"]
+    }
+  }
+}

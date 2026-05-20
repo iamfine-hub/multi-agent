@@ -1,0 +1,11 @@
+{
+  "task_id": "",
+  "objective": "",
+  "requirement_brief": "",
+  "created_at": "",
+  "agents": [],
+  "dependencies": [],
+  "parallelism": "dynamic",
+  "serial_groups": [],
+  "parallel_groups": []
+}

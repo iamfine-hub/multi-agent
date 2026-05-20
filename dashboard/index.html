@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>多 Agent 监控面板</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <h1>多 Agent 监控面板</h1>
+  </header>
+
+  <main>
+    <!-- 需求简述 -->
+    <section id="requirement-brief" class="card">
+      <div class="card-header">📌 需求简述</div>
+      <div id="brief-content" class="card-body">等待数据加载...</div>
+    </section>
+
+    <!-- 任务总览 -->
+    <section id="task-overview" class="card">
+      <div class="card-header">📊 任务总览</div>
+      <div id="overview-content" class="card-body">
+        <div class="overview-row">
+          <span>总任务: <strong id="task-name">—</strong></span>
+          <span>状态: <span id="task-status" class="status-badge">等待中</span></span>
+          <span>耗时: <span id="task-duration">0s</span></span>
+        </div>
+        <div class="progress-bar">
+          <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+        </div>
+        <div class="overview-row secondary">
+          <span>Agent: <span id="agent-summary">0</span></span>
+          <span>预估 Token: <span id="token-summary">0</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Agent 卡片区 -->
+    <section id="agent-cards" class="card">
+      <div class="card-header">🤖 Agent 列表</div>
+      <div id="cards-container" class="cards-container">
+        <p class="empty-state">暂无活跃 agent</p>
+      </div>
+    </section>
+
+    <!-- 任务时间线 -->
+    <section id="timeline" class="card">
+      <div class="card-header">📋 任务时间线</div>
+      <div id="timeline-content" class="timeline">
+        <p class="empty-state">暂无事件</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

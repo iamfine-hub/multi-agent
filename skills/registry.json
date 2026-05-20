@@ -1,0 +1,102 @@
+{
+  "description": "全量 skill 注册表。主 agent 根据任务类型匹配 agent 角色所需的 skill。",
+  "skill_domains": {
+    "superpowers": {
+      "desc": "通用开发与编排",
+      "skills": {
+        "superpowers:brainstorming": "需求澄清与方案设计",
+        "superpowers:writing-plans": "编写实现计划",
+        "superpowers:subagent-driven-development": "逐任务执行+审查",
+        "superpowers:executing-plans": "批量执行计划",
+        "superpowers:systematic-debugging": "系统化调试",
+        "superpowers:requesting-code-review": "请求审查",
+        "superpowers:receiving-code-review": "处理审查意见",
+        "superpowers:test-driven-development": "TDD 工作流",
+        "superpowers:verification-before-completion": "完成前验证",
+        "superpowers:dispatching-parallel-agents": "并行派发 agent",
+        "superpowers:using-git-worktrees": "隔离 worktree",
+        "superpowers:finishing-a-development-branch": "分支收尾"
+      }
+    },
+    "academic": {
+      "desc": "学术论文与润色",
+      "skills": {
+        "nature-skills:nature-citation": "引文检查",
+        "nature-skills:nature-polishing": "英文润色",
+        "nature-skills:nature-paper2ppt": "论文转PPT",
+        "nature-skills:nature-reader": "论文阅读",
+        "nature-skills:nature-data": "数据处理",
+        "nature-skills:nature-figure": "学术图表",
+        "nature-skills:nature-response": "审稿回复",
+        "academic-research-skills:ars-full": "完整论文管线",
+        "academic-research-skills:ars-plan": "章节规划",
+        "academic-research-skills:ars-outline": "大纲+证据图",
+        "academic-research-skills:ars-revision": "修订+R&R",
+        "academic-research-skills:ars-abstract": "双语摘要",
+        "academic-research-skills:ars-lit-review": "文献综述",
+        "academic-research-skills:ars-format-convert": "格式转换",
+        "academic-research-skills:ars-citation-check": "引文纠错",
+        "academic-research-skills:ars-disclosure": "AI声明"
+      }
+    },
+    "api": {
+      "desc": "Claude API 开发",
+      "skills": {
+        "claude-api": "API构建与优化"
+      }
+    },
+    "security": {
+      "desc": "安全与代码审查",
+      "skills": {
+        "security-review": "安全审查",
+        "review": "代码审查"
+      }
+    },
+    "system": {
+      "desc": "配置与工具",
+      "skills": {
+        "update-config": "修改配置",
+        "keybindings-help": "快捷键",
+        "simplify": "代码优化",
+        "fewer-permission-prompts": "权限提示优化",
+        "loop": "定时循环",
+        "init": "项目初始化"
+      }
+    }
+  },
+  "task_type_mapping": {
+    "论文写作": {
+      "roles": ["researcher","writer","reviewer","formatter"],
+      "skills": ["nature-skills:nature-polishing","nature-skills:nature-citation","nature-skills:nature-figure","nature-skills:nature-response","academic-research-skills:ars-outline","academic-research-skills:ars-lit-review"]
+    },
+    "软件开发": {
+      "roles": ["planner","developer","tester","reviewer"],
+      "skills": ["superpowers:writing-plans","superpowers:test-driven-development","superpowers:verification-before-completion","superpowers:requesting-code-review","superpowers:systematic-debugging"]
+    },
+    "代码审查": {
+      "roles": ["reviewer","security_auditor"],
+      "skills": ["security-review","review","superpowers:receiving-code-review"]
+    },
+    "API开发": {
+      "roles": ["planner","developer","tester"],
+      "skills": ["claude-api","superpowers:test-driven-development","superpowers:verification-before-completion"]
+    },
+    "数据探索": {
+      "roles": ["explorer","analyst"],
+      "skills": ["superpowers:dispatching-parallel-agents"]
+    }
+  },
+  "agent_roles": [
+    {"role":"explorer","desc":"代码调研","domains":["数据探索","软件开发"],"skills":["superpowers:dispatching-parallel-agents"]},
+    {"role":"planner","desc":"架构设计","domains":["软件开发","API开发"],"skills":["superpowers:writing-plans","superpowers:brainstorming"]},
+    {"role":"developer","desc":"编码实现","domains":["软件开发","API开发"],"skills":["superpowers:test-driven-development","superpowers:verification-before-completion"]},
+    {"role":"tester","desc":"测试编写","domains":["软件开发","API开发"],"skills":["superpowers:test-driven-development"]},
+    {"role":"reviewer","desc":"代码/论文审查","domains":["软件开发","代码审查","论文写作"],"skills":["superpowers:requesting-code-review","security-review","nature-skills:nature-citation"]},
+    {"role":"security_auditor","desc":"安全审计","domains":["代码审查"],"skills":["security-review"]},
+    {"role":"debugger","desc":"故障诊断","domains":["软件开发"],"skills":["superpowers:systematic-debugging"]},
+    {"role":"researcher","desc":"学术调研","domains":["论文写作"],"skills":["nature-skills:nature-reader","academic-research-skills:ars-lit-review"]},
+    {"role":"writer","desc":"学术写作","domains":["论文写作"],"skills":["nature-skills:nature-polishing","nature-skills:nature-paper2ppt","academic-research-skills:ars-outline"]},
+    {"role":"formatter","desc":"格式排版","domains":["论文写作"],"skills":["academic-research-skills:ars-format-convert"]},
+    {"role":"analyst","desc":"数据分析","domains":["数据探索","论文写作"],"skills":["nature-skills:nature-data","nature-skills:nature-figure"]}
+  ]
+}
